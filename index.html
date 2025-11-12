@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>История Казахстана — учебник и викторина (офлайн)</title>
+
+  <style>
+    :root{
+      --bg-1: #0b1020;
+      --bg-2: #0f1724;
+      --muted: rgba(255,255,255,0.68);
+      --accent-from: #7b5cff;
+      --accent-to: #f04aa6;
+      --accent: linear-gradient(135deg,var(--accent-from),var(--accent-to));
+      --radius: 14px;
+      --gap: 16px;
+      color-scheme: dark;
+      font-size: 16px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(800px 300px at 10% 10%, rgba(123,92,255,0.06), transparent 8%), radial-gradient(700px 260px at 90% 90%, rgba(240,74,166,0.05), transparent 10%), linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      color: #e9f2ff;
+      -webkit-font-smoothing:antialiased;
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      gap:var(--gap);
+      min-height:100vh;
+    }
+
+    header.app-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:14px;
+      border-radius:14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      box-shadow: 0 10px 40px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:60px;height:60px;border-radius:12px;
+      background:var(--accent);display:grid;place-items:center;font-weight:900;font-size:18px;color:white;
+      box-shadow:0 10px 30px rgba(123,92,255,0.12);
+    }
+    .brand h1{margin:0;font-size:1.15rem}
+    .brand p{margin:0;color:var(--muted);font-size:0.95rem}
+
+    nav.breadcrumbs{
+      display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 0;color:var(--muted);font-size:0.95rem;
+    }
+    .breadcrumb-sep{opacity:0.5}
+    .breadcrumb-link{cursor:pointer;color:#7b5cff;text-decoration:none;transition:all .2s}
+    .breadcrumb-link:hover{text-decoration:underline;opacity:1}
+
+    .layout{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:22px;
+      width:100%;
+      align-items:start;
+    }
+
+    main.content{
+      border-radius:16px;padding:20px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.007));
+      min-height:66vh;box-shadow:0 10px 40px rgba(2,6,23,0.6);overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .page-view{display:flex;flex-direction:column;gap:18px;overflow-y:auto;flex:1;padding-right:8px}
+
+    .page-header{
+      padding:16px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .page-header h2{margin:0;font-size:1.3rem;font-weight:900}
+    .page-header p{margin:8px 0 0 0;color:var(--muted);font-size:0.95rem;line-height:1.5}
+
+    .modes{display:flex;gap:8px;margin-top:12px}
+    .mode-btn{
+      padding:11px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);
+      background:transparent;color:var(--muted);cursor:pointer;font-weight:800;
+      touch-action:manipulation;transition:all .3s cubic-bezier(.2,.9,.3,1);
+    }
+    .mode-btn:hover{background:rgba(255,255,255,0.03);transform:translateY(-2px)}
+    .mode-btn.active{
+      background:var(--accent);color:white;
+      box-shadow:0 12px 35px rgba(123,92,255,0.25);
+      border-color:rgba(123,92,255,0.3);
+      transform:translateY(-4px);
+    }
+
+    .study-content{padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02)}
+    .study-content h3{margin:0 0 12px 0;font-size:1.1rem}
+    .study-content p{margin:0;color:var(--muted);line-height:1.6;font-size:0.97rem}
+
+    .quiz-section{padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02);display:flex;flex-direction:column;gap:14px}
+    .question-block{padding:14px;border-radius:12px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.02)}
+    .question-block h4{margin:0 0 12px 0;font-weight:800}
+    .answers{display:flex;flex-direction:column;gap:10px}
+    
+    .answer{
+      padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);
+      background:transparent;color:var(--muted);text-align:left;cursor:pointer;
+      transition:all .25s cubic-bezier(.2,.9,.3,1);font-size:0.95rem;
+      font-weight:600;touch-action:manipulation;
+    }
+    .answer:hover{
+      background:rgba(255,255,255,0.04);
+      border-color:rgba(255,255,255,0.15);
+      transform:translateX(4px);
+    }
+    .answer:active{transform:translateX(2px) scale(0.98)}
+    .answer.selected{
+      outline:3px solid rgba(123,92,255,0.3);
+      background:rgba(123,92,255,0.08);
+      border-color:rgba(123,92,255,0.25);
+      color:#fff;
+    }
+    .answer.correct{
+      background:rgba(22,163,74,0.12);border-color:rgba(22,163,74,0.25);color:#9ff3c1;
+      animation:pulse-correct 0.5s ease;
+    }
+    .answer.wrong{
+      background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.2);color:#ffb3b3;
+      animation:pulse-wrong 0.5s ease;
+    }
+
+    @keyframes pulse-correct{
+      0%{transform:scale(1)}
+      50%{transform:scale(1.02)}
+      100%{transform:scale(1)}
+    }
+    @keyframes pulse-wrong{
+      0%,100%{transform:translateX(0)}
+      25%{transform:translateX(-4px)}
+      75%{transform:translateX(4px)}
+    }
+
+    .quiz-controls{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{
+      padding:11px 16px;border-radius:12px;border:none;cursor:pointer;font-weight:800;
+      background:linear-gradient(90deg,#0e1520,#0b111a);color:#fff;
+      box-shadow:0 8px 30px rgba(0,0,0,0.45);touch-action:manipulation;
+      transition:all .25s cubic-bezier(.2,.9,.3,1);
+    }
+    .btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(123,92,255,0.2)}
+    .btn:active{transform:translateY(0)}
+    .btn.secondary{
+      background:transparent;border:1px solid rgba(255,255,255,0.08);
+      color:var(--muted);font-weight:700;
+    }
+    .btn.secondary:hover{background:rgba(255,255,255,0.03);color:#fff}
+
+    .page-nav{display:flex;gap:12px;justify-content:space-between;padding:16px 0;border-top:1px solid rgba(255,255,255,0.02);margin-top:auto}
+    .nav-btn{
+      padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);
+      background:transparent;color:var(--muted);cursor:pointer;font-weight:700;
+      transition:all .25s cubic-bezier(.2,.9,.3,1);touch-action:manipulation;
+    }
+    .nav-btn:hover:not(:disabled){
+      background:rgba(255,255,255,0.04);color:#fff;
+      transform:translateY(-2px);
+    }
+    .nav-btn:disabled{opacity:0.3;cursor:not-allowed}
+
+    aside.qa{
+      border-radius:16px;padding:14px;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);
+      border:1px solid rgba(255,255,255,0.02);box-shadow:0 10px 40px rgba(2,6,23,0.6);
+      height:calc(78vh);display:flex;flex-direction:column;min-width:260px;
+    }
+    .qa-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+    .qa-head h3{margin:0;font-size:1.05rem}
+    .qa-head p{margin:0;color:var(--muted);font-size:0.85rem;line-height:1.3}
+
+    .history{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:10px}
+    .msg{
+      padding:10px;border-radius:12px;max-width:100%;line-height:1.4;
+      white-space:pre-wrap;font-size:0.92rem;word-break:break-word;
+      animation:slideIn 0.3s ease;
+    }
+    @keyframes slideIn{
+      from{opacity:0;transform:translateY(10px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    .msg.user{align-self:flex-end;background:linear-gradient(90deg,var(--accent-from),#d86bd3);color:white}
+    .msg.bot{align-self:flex-start;background:rgba(255,255,255,0.03);color:var(--muted);border:1px solid rgba(255,255,255,0.06)}
+    .msg.info{align-self:center;background:rgba(123,92,255,0.08);color:#a8c5ff;border:1px solid rgba(123,92,255,0.2);font-size:0.88rem;text-align:center}
+
+    .qa-controls{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .qa-input{
+      flex:1;min-width:140px;padding:12px;border-radius:12px;
+      border:1px solid rgba(255,255,255,0.08);background:transparent;color:inherit;
+      transition:all .2s;
+    }
+    .qa-input:focus{outline:none;border-color:rgba(123,92,255,0.3);background:rgba(123,92,255,0.05)}
+
+    footer{margin-top:8px;text-align:center;color:var(--muted);font-size:0.92rem}
+
+    @media (max-width:980px){
+      .layout{grid-template-columns:1fr 320px}
+    }
+    @media (max-width:820px){
+      .layout{grid-template-columns:1fr;}
+      aside.qa{order:2;height:36vh}
+      main.content{order:1}
+    }
+    @media (max-width:480px){
+      body{padding:12px}
+      header.app-header{padding:12px}
+      .logo{width:46px;height:46px;font-size:16px}
+      .page-header h2{font-size:1.1rem}
+      .breadcrumbs{font-size:0.85rem}
+    }
+
+    .history::-webkit-scrollbar, .page-view::-webkit-scrollbar{width:10px}
+    .history::-webkit-scrollbar-thumb, .page-view::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:10px}
+    .history::-webkit-scrollbar-thumb:hover, .page-view::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,0.15)}
+  </style>
+</head>
+<body>
+  <header class="app-header" role="banner">
+    <div class="brand">
+      <div class="logo">КZ</div>
+      <div>
+        <h1>История Казахстана</h1>
+        <p>Интерактивный учебник и викторины — полностью оффлайн</p>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="progress" id="globalProgress" aria-live="polite">Прогресс: —</div>
+      <button class="btn" id="resetProgress" aria-label="Сбросить прогресс">Сбросить</button>
+    </div>
+  </header>
+
+  <nav class="breadcrumbs" id="breadcrumbs" role="navigation" aria-label="Текущий путь"></nav>
+
+  <div class="layout">
+    <main class="content" id="main" role="main">
+      <div class="page-view" id="pageView"></div>
+      <div class="page-nav">
+        <button class="nav-btn" id="prevBtn">← Назад</button>
+        <button class="nav-btn" id="nextBtn">Далее →</button>
+      </div>
+    </main>
+
+    <aside class="qa" aria-label="Панель вопросов и ответов">
+      <div class="qa-head">
+        <div>
+          <h3>Q & A</h3>
+          <p id="qaHint">Примеры вопросов...</p>
+        </div>
+      </div>
+
+      <div class="history" id="qaHistory" role="log" aria-live="polite"></div>
+
+      <div class="qa-controls">
+        <input type="text" id="qaInput" class="qa-input" placeholder="Ваш вопрос?" aria-label="Вопрос" />
+        <button class="btn" id="qaAsk" aria-label="Задать вопрос">→</button>
+        <button class="btn secondary" id="clearQa" aria-label="Очистить">✕</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer>© Локально — все данные в этом файле</footer>
+
+  <script>
+    /**************************************************************************
+     * DATA
+     **************************************************************************/
+    const DATA = {
+      topics: [
+        {
+          id: "t8",
+          title: "Начало эпохи колониализма в Казахстане",
+          subtitle: "Основные события и влияние внешних сил",
+          subtopics: [
+            {
+              id: "t8-s1",
+              title: "Казахско-жонгарское противостояние и его исторические уроки",
+              text: "В период XVII–XVIII вв. казахские ханства сталкивались с джунгарской угрозой. Противостояние привело к разрушениям, миграциям и изменениям в политической структуре. Опыт показывает важность объединения и адаптации военной и дипломатической стратегии.",
+              quiz: [
+                { q: "Когда усилилось жонгарское давление на казахов?", choices: ["XV в.","XVII–XVIII вв.","XIX в.","XX в."], correctIndex: 1 },
+                { q: "Какой эффект имело противостояние?", choices: ["Рост торговли","Миграции и потери","Промышленное развитие","Уменьшение пастбищ"], correctIndex: 1 },
+                { q: "Какой урок даёт история?", choices: ["Независимость не важна","Необходимость объединения","Изоляция","Отказ от дипломатии"], correctIndex: 1 }
+              ],
+              keywords: ["жонгар", "противостояние", "XVII", "XVIII", "ханства"]
+            },
+            {
+              id: "t8-s2",
+              title: "Роль казахских ханов и батыров в истории",
+              text: "Ханы и батиры играли ключевую роль: организовывали сопротивление, сохраняли общественный порядок и историческую память.",
+              quiz: [
+                { q: "Кто такой батыр?", choices: ["Сельский старос та","Воин-храбрец","Торговец","Колдун"], correctIndex: 1 },
+                { q: "Что объединяло ханскую и батырскую роли?", choices: ["Только торговлю","Защиту и лидерство","Религиозную власть","Ничего"], correctIndex: 1 },
+                { q: "Какую роль играли ханы в дипломатии?", choices: ["Только войну","Дипломатию и войну","Сельхоз","Не выходили"], correctIndex: 1 }
+              ],
+              keywords: ["батыр", "хан", "лидер", "воин", "защита"]
+            }
+          ]
+        },
+        {
+          id: "t9",
+          title: "Казахстан: административное реформирование",
+          subtitle: "Реформы и земельный вопрос",
+          subtopics: [
+            {
+              id: "t9-s1",
+              title: "Административно-территориальные реформы",
+              text: "Реформы отражали интересы империи: создание новых административных единиц, судебной системы, что меняло традиционные структуры управления.",
+              quiz: [
+                { q: "Чем характерны административные реформы?", choices: ["Сохранением старого","Пересмотром границ и власти","Ростом местного самоуправления","Упрощением налогов"], correctIndex: 1 },
+                { q: "Как реформы влияли на суды?", choices: ["Укрепляли суды","Внедряли имперские суды","Сокращали судей","Не влияли"], correctIndex: 1 },
+                { q: "Причина реформ?", choices: ["Экономическая консолидация","Погода","Религия","Культура"], correctIndex: 0 }
+              ],
+              keywords: ["административные", "реформы", "суд", "граница", "власть"]
+            },
+            {
+              id: "t9-s2",
+              title: "Столыпинская аграрная политика",
+              text: "Переселение русских крестьян и аграрные реформы изменили использование земель и экономические структуры региона.",
+              quiz: [
+                { q: "Что такое столыпинская политика?", choices: ["Городская реформа","Переселение крестьян","Судебная реформа","Военная реформа"], correctIndex: 1 },
+                { q: "Эффект на Казахстан?", choices: ["Рост кочевания","Изменение землепользования","Исчезновение скотоводства","Новые языки"], correctIndex: 1 },
+                { q: "Последствие?", choices: ["Социальные напряжения","Меньше населения","Упадок","Новый порядок"], correctIndex: 0 }
+              ],
+              keywords: ["столыпин", "переселение", "крестьяне", "земля", "аграрная"]
+            }
+          ]
+        },
+        {
+          id: "t10",
+          title: "Народно-освободительная борьба",
+          subtitle: "Восстания XIX — начала XX вв.",
+          subtopics: [
+            {
+              id: "t10-s1",
+              title: "Восстание Сырыма Датова",
+              text: "Сырым Датов возглавил народно-освободительное движение в Младшем жузе, борясь с посягательствами на традиционный образ жизни.",
+              quiz: [
+                { q: "Кто такой Сырым Датов?", choices: ["Хан","Батыр и лидер восстания","Купец","Политик"], correctIndex: 1 },
+                { q: "Цель движения?", choices: ["Экономические реформы","Защита традиций","Строительство дорог","Выборы"], correctIndex: 1 },
+                { q: "Чем закончилось?", choices: ["Победой","Подавлением","Государством","Миром"], correctIndex: 1 }
+              ],
+              keywords: ["сырым", "датов", "восстание", "младший жуз", "батыр"]
+            },
+            {
+              id: "t10-s2",
+              title: "Восстание 1916 года",
+              text: "Восстание 1916 года вызвано мобилизацией в тылу и дискриминационной политикой, привело к масштабным жертвам.",
+              quiz: [
+                { q: "Причина восстания 1916?", choices: ["Налоговая реформа","Принудительная мобилизация","Культурные изменения","Катаклизмы"], correctIndex: 1 },
+                { q: "Последствия?", choices: ["Рост благосостояния","Жёсткие репрессии","Только реформы","Поддержка"], correctIndex: 1 },
+                { q: "Значение?", choices: ["Локальное","Символ национального сопротивления","Экономический рост","Научный прорыв"], correctIndex: 1 }
+              ],
+              keywords: ["1916", "восстание", "мобилизация", "репрессии", "национальное"]
+            }
+          ]
+        },
+        {
+          id: "t11",
+          title: "Казахстан в период революций",
+          subtitle: "Революции, гражданская война и советское государство",
+          subtopics: [
+            {
+              id: "t11-s1",
+              title: "Революции 1917 года",
+              text: "Февральская и Октябрьская революции затронули Казахстан: распад старых институтов, создание советских органов, политическая поляризация.",
+              quiz: [
+                { q: "Что произошло в 1917?", choices: ["Экономическое чудо","Февральская и Октябрьская революции","Только культурные реформы","Колонизация"], correctIndex: 1 },
+                { q: "Как отразилось на Казахстане?", choices: ["Никак","Создание советов и смена власти","Только дороги","Торговля"], correctIndex: 1 },
+                { q: "Процессы после 1917?", choices: ["Гражданское противостояние","Только стабильность","Миграция","Монархия"], correctIndex: 0 }
+              ],
+              keywords: ["1917", "революция", "февраль", "октябрь", "советы"]
+            },
+            {
+              id: "t11-s2",
+              title: "Индустриализация и коллективизация",
+              text: "Индустриализация и насильственная коллективизация кардинально изменили экономику и население Казахстана.",
+              quiz: [
+                { q: "Главная цель индустриализации?", choices: ["Кооперативы","Модернизация экономики","Пастбища","Традиции"], correctIndex: 1 },
+                { q: "Что такое коллективизация?", choices: ["Добровольное объединение","Насильственное объединение хозяйств","Культурная программа","Военная акция"], correctIndex: 1 },
+                { q: "Последствия?", choices: ["Рост","Голод и депортации","Независимость","Уменьшение"], correctIndex: 1 }
+              ],
+              keywords: ["индустриализация", "коллективизация", "колхоз", "совхоз", "голод"]
+            },
+            {
+              id: "t11-s3",
+              title: "Репрессии и государственное строительство",
+              text: "В 1930–1950-е гг. политические репрессии затронули широкий круг людей. Одновременно формировались государственные институты.",
+              quiz: [
+                { q: "Кого затронули репрессии?", choices: ["Только иностранцев","Интеллигенцию и крестьян","Только военных","Никого"], correctIndex: 1 },
+                { q: "Последствия репрессий?", choices: ["Культура","Травмы и потери кадров","Подъем","Рынок"], correctIndex: 1 },
+                { q: "Важность изучения?", choices: ["Нет","Понимание истории и ошибок","Только академизм","Статистика"], correctIndex: 1 }
+              ],
+              keywords: ["репрессии", "сталин", "жертвы", "интеллигенция", "депортация"]
+            }
+          ]
+        },
+        {
+          id: "t12",
+          title: "Казахстан во второй половине XX века",
+          subtitle: "Послевоенный период и перестройка",
+          subtopics: [
+            {
+              id: "t12-s1",
+              title: "Послевоенный период и целина",
+              text: "Послевоенный период — восстановление и развитие. Целинная кампания привела к экологическим и демографическим изменениям.",
+              quiz: [
+                { q: "Послевоенный период — это:", choices: ["Упадок","Восстановление","Изоляция","Колонизация"], correctIndex: 1 },
+                { q: "Целина известна:", choices: ["Отменой реформ","Освоением земель","Только репрессиями","Войнами"], correctIndex: 1 },
+                { q: "Последствия целины?", choices: ["Ничего","Экологические и демографические изменения","Только культура","Монархия"], correctIndex: 1 }
+              ],
+              keywords: ["целина", "хрущёв", "послевоенный", "восстановление", "освоение"]
+            },
+            {
+              id: "t12-s2",
+              title: "Стагнация и перестройка",
+              text: "1964–1985 гг. характеризуются стагнацией экономики и социальными кризисами. Перестройка открыла путь к переменам.",
+              quiz: [
+                { q: "Период 1964–1985 — это:", choices: ["Рост","Стагнация и проблемы","Революции","Изобилие"], correctIndex: 1 },
+                { q: "Что нарастало?", choices: ["Уверенность","Недовольство и проблемы","Праздники","Миграция"], correctIndex: 1 },
+                { q: "Перестройка привела к:", choices: ["Застою","Открытым дискуссиям и реформам","Изоляции","Упадку"], correctIndex: 1 }
+              ],
+              keywords: ["стагнация", "перестройка", "гласность", "кризис", "реформы"]
+            }
+          ]
+        },
+        {
+          id: "t13",
+          title: "Независимость Казахстана",
+          subtitle: "Путь к суверенитету и становление",
+          subtopics: [
+            {
+              id: "t13-s1",
+              title: "Распад СССР и образование СНГ",
+              text: "В конце 80-х—начале 90-х СССР распался. Казахстан вёл собственный путь к суверенитету в новых условиях.",
+              quiz: [
+                { q: "Когда распался СССР?", choices: ["1991","1985","2000","1917"], correctIndex: 0 },
+                { q: "Что такое СНГ?", choices: ["Организация соседних стран","Организация Европы","Партия","Культурный союз"], correctIndex: 0 },
+                { q: "Период важен для:", choices: ["Нет значения","Формирования нового суверенитета","Только экономики","Развития религий"], correctIndex: 1 }
+              ],
+              keywords: ["1991", "распад", "снг", "независимость", "суверенитет"]
+            },
+            {
+              id: "t13-s2",
+              title: "Становление независимого государства",
+              text: "Прошли первые всенародные выборы, приняли конституцию и символы государства, что создало основу национальной идентичности.",
+              quiz: [
+                { q: "Значение первых выборов?", choices: ["Нет значения","Легитимация власти","Только экономика","Праздник"], correctIndex: 1 },
+                { q: "Что создавалось?", choices: ["Заводы","Институты, законы, конституция","Только праздники","Старая система"], correctIndex: 1 },
+                { q: "Ключевая необходимость?", choices: ["Игнорирование","Создание системы управления","Уменьшение населения","Запрет образования"], correctIndex: 1 }
+              ],
+              keywords: ["выборы", "конституция", "назарбаев", "государство", "институты"]
+            },
+            {
+              id: "t13-s3",
+              title: "Символы и государственное устройство",
+              text: "Приняты символы государства, разработана конституция, основы политики. Это создало основу национальной идентичности и легитимности.",
+              quiz: [
+                { q: "Что формируется в независимом государстве?", choices: ["Символы, законы, институты","Праздники","Бюрократия","Партии"], correctIndex: 0 },
+                { q: "Зачем символы?", choices: ["Налоги","Идентичность и легитимность","Торговля","Образование"], correctIndex: 1 },
+                { q: "Внешняя политика нужна для:", choices: ["Изоляции","Дипломатических связей","Военных союзов","Одной торговли"], correctIndex: 1 }
+              ],
+              keywords: ["флаг", "герб", "гимн", "символы", "дипломатия"]
+            }
+          ]
+        },
+        {
+          id: "t14",
+          title: "Казахстанская модель развития",
+          subtitle: "Экономические реформы и вызовы",
+          subtopics: [
+            {
+              id: "t14-s1",
+              title: "Переходный период и стабилизация",
+              text: "Переход к рынку сопровождался спадом, инфляцией и нестабильностью. Внедрены программы приватизации и стабилизации.",
+              quiz: [
+                { q: "Проблемы переходного периода:", choices: ["Рост","Спад и инфляция","Благосостояние","Исчезновение"], correctIndex: 1 },
+                { q: "Меры преодоления:", choices: ["Ничего","Реформы и приватизация","Запрет рынка","Уменьшение образования"], correctIndex: 1 },
+                { q: "Кто пострадал?", choices: ["Иностранцы","Работники госпредприятий","Чиновники","Никто"], correctIndex: 1 }
+              ],
+              keywords: ["переход", "приватизация", "рынок", "инфляция", "реформы"]
+            },
+            {
+              id: "t14-s2",
+              title: "Приоритеты развития экономики",
+              text: "Стратегии развития включают энергетику, транспорт, сельхоз и привлечение инвестиций для модернизации.",
+              quiz: [
+                { q: "Приоритеты экономики:", choices: ["Культура","Энергетика, транспорт, сельхоз","Образование","Спорт"], correctIndex: 1 },
+                { q: "Роль инвестиций?", choices: ["Нет роли","Ключевая для модернизации","Только вред","Только внутри"], correctIndex: 1 },
+                { q: "Для долгосрочного роста нужно:", choices: ["Игнорирование","Развитие инфраструктуры","Только импорт","Только нефть"], correctIndex: 1 }
+              ],
+              keywords: ["энергетика", "инвестиции", "модернизация", "инфраструктура", "нефть"]
+            },
+            {
+              id: "t14-s3",
+              title: "Кризисы и антикризисные меры",
+              text: "Мировые кризисы влияют через рынки сырья. Диверсификация — способ повышения устойчивости экономики.",
+              quiz: [
+                { q: "Как кризис влияет на Казахстан?", choices: ["Нет эффекта","Спад спроса на сырье","Только внутри","Только культура"], correctIndex: 1 },
+                { q: "Меры при кризисе?", choices: ["Игнорирование","Антикризисные программы","Репрессии","Аграрная экономика"], correctIndex: 1 },
+                { q: "Ключевой фактор устойчивости?", choices: ["Случайность","Диверсификация","Только нефть","Изоляция"], correctIndex: 1 }
+              ],
+              keywords: ["кризис", "антикризис", "диверсификация", "сырье", "устойчивость"]
+            }
+          ]
+        },
+        {
+          id: "t15",
+          title: "Внешняя политика Казахстана",
+          subtitle: "Многовекторность и международные отношения",
+          subtopics: [
+            {
+              id: "t15-s1",
+              title: "Многовекторная внешняя политика",
+              text: "Казахстан проводит многовекторную политику — взаимодействие с разными центрами силы для укрепления суверенитета.",
+              quiz: [
+                { q: "Что такое многовекторная политика?", choices: ["Отказ от контактов","Балансирование с разными партнёрами","Союз с одним","Изоляция"], correctIndex: 1 },
+                { q: "Зачем многовекторность?", choices: ["Ничего","Укрепление независимости","Только торговля","Только военные союзы"], correctIndex: 1 },
+                { q: "При дипломатии важно:", choices: ["Тайна","Взаимное уважение","Только давление","Игнорирование"], correctIndex: 1 }
+              ],
+              keywords: ["многовекторность", "дипломатия", "политика", "независимость", "партнеры"]
+            },
+            {
+              id: "t15-s2",
+              title: "Международные организации",
+              text: "Казахстан активно участвует в ООН, СНГ, ШОС и других для координации по безопасности, экономике и экологии.",
+              quiz: [
+                { q: "Почему важны международные организации?", choices: ["Ничего не дают","Координация и сотрудничество","Только бюрократия","Только ограничения"], correctIndex: 1 },
+                { q: "Какие организации?", choices: ["ООН, СНГ, ШОС и др.","Только банки","Спортивные союзы","Никакие"], correctIndex: 0 },
+                { q: "Участие полезно для:", choices: ["Изоляции","Диалога и сотрудничества","Показухи","Туризма"], correctIndex: 1 }
+              ],
+              keywords: ["оон", "снг", "шос", "еаэс", "организации"]
+            },
+            {
+              id: "t15-s3",
+              title: "Региональная безопасность",
+              text: "Региональная безопасность связана с соседями, трансграничной преступностью и экологией. Решение через кооперацию.",
+              quiz: [
+                { q: "Что входит в безопасность?", choices: ["Только армия","Экономика, экология, стабильность","Только дипломатия","Только внутренние меры"], correctIndex: 1 },
+                { q: "Как решаются трансграничные угрозы?", choices: ["Индивидуально","Через международное сотрудничество","Самоизоляцией","Без торговли"], correctIndex: 1 },
+                { q: "Почему экология важна?", choices: ["Не важна","Влияет на устойчивость","Только для науки","Только для туризма"], correctIndex: 1 }
+              ],
+              keywords: ["безопасность", "регион", "соседи", "экология", "сотрудничество"]
+            }
+          ]
+        }
+      ]
+    };
+
+    /**************************************************************************
+     * State и Storage
+     **************************************************************************/
+    const STATE = {
+      currentTopicId: null,
+      currentSubtopicIndex: 0,
+      currentMode: 'study',
+      progress: {},
+      qaHistory: []
+    };
+
+    const STORAGE_KEYS = {
+      progress: "kz_history_progress_v3",
+      qaHistory: "kz_history_qa_v3"
+    };
+
+    function loadState(){
+      try{
+        const p = localStorage.getItem(STORAGE_KEYS.progress);
+        if(p) STATE.progress = JSON.parse(p);
+        const q = localStorage.getItem(STORAGE_KEYS.qaHistory);
+        if(q) STATE.qaHistory = JSON.parse(q);
+      }catch(e){ console.warn(e) }
+    }
+
+    function saveProgress(){
+      try{ localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(STATE.progress)); updateGlobalProgress(); }catch(e){console.warn(e)}
+    }
+
+    function saveQaHistory(){
+      try{ localStorage.setItem(STORAGE_KEYS.qaHistory, JSON.stringify(STATE.qaHistory)); renderQaHistory(); }catch(e){console.warn(e)}
+    }
+
+    /**************************************************************************
+     * Navigation
+     **************************************************************************/
+    const pageViewEl = document.getElementById('pageView');
+    const breadcrumbsEl = document.getElementById('breadcrumbs');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const globalProgressEl = document.getElementById('globalProgress');
+    const qaHintEl = document.getElementById('qaHint');
+
+    function getTopic(topicId){
+      return DATA.topics.find(t => t.id === topicId);
+    }
+
+    function getCurrentSubtopic(){
+      const topic = getTopic(STATE.currentTopicId);
+      if(!topic) return null;
+      return topic.subtopics[STATE.currentSubtopicIndex];
+    }
+
+    function showQaHints(){
+      const sub = getCurrentSubtopic();
+      if(!sub || !sub.keywords) return;
+      const hints = sub.keywords.slice(0, 4).join(", ");
+      qaHintEl.innerHTML = `<strong>Вопросы:</strong> ${hints}?`;
+    }
+
+    function openTopic(topicId, subtopicIndex = 0){
+      STATE.currentTopicId = topicId;
+      STATE.currentSubtopicIndex = Math.max(0, Math.min(subtopicIndex, getTopic(topicId).subtopics.length - 1));
+      renderPage();
+      updateBreadcrumbs();
+      updateNavButtons();
+      showQaHints();
+    }
+
+    function nextPage(){
+      const topic = getTopic(STATE.currentTopicId);
+      if(!topic) return;
+
+      if(STATE.currentSubtopicIndex < topic.subtopics.length - 1){
+        STATE.currentSubtopicIndex++;
+      }else{
+        const currentIdx = DATA.topics.findIndex(t => t.id === STATE.currentTopicId);
+        if(currentIdx < DATA.topics.length - 1){
+          STATE.currentTopicId = DATA.topics[currentIdx + 1].id;
+          STATE.currentSubtopicIndex = 0;
+        }else{
+          return;
+        }
+      }
+      renderPage();
+      updateBreadcrumbs();
+      updateNavButtons();
+      showQaHints();
+      window.scrollTo(0, 0);
+    }
+
+    function prevPage(){
+      const topic = getTopic(STATE.currentTopicId);
+      if(!topic) return;
+
+      if(STATE.currentSubtopicIndex > 0){
+        STATE.currentSubtopicIndex--;
+      }else{
+        const currentIdx = DATA.topics.findIndex(t => t.id === STATE.currentTopicId);
+        if(currentIdx > 0){
+          const prevTopic = DATA.topics[currentIdx - 1];
+          STATE.currentTopicId = prevTopic.id;
+          STATE.currentSubtopicIndex = prevTopic.subtopics.length - 1;
+        }else{
+          return;
+        }
+      }
+      renderPage();
+      updateBreadcrumbs();
+      updateNavButtons();
+      showQaHints();
+      window.scrollTo(0, 0);
+    }
+
+    function updateBreadcrumbs(){
+      const topic = getTopic(STATE.currentTopicId);
+      const subtopic = getCurrentSubtopic();
+      if(!topic || !subtopic) return;
+
+      breadcrumbsEl.innerHTML = '';
+
+      DATA.topics.forEach(t => {
+        const span = document.createElement('span');
+        if(t.id === STATE.currentTopicId){
+          span.textContent = t.title;
+          span.style.color = '#fff';
+        }else{
+          span.className = 'breadcrumb-link';
+          span.textContent = t.title;
+          span.addEventListener('click', ()=> openTopic(t.id, 0));
+        }
+        breadcrumbsEl.appendChild(span);
+
+        if(t.id !== STATE.currentTopicId){
+          const sep = document.createElement('span');
+          sep.className = 'breadcrumb-sep';
+          sep.textContent = ' / ';
+          breadcrumbsEl.appendChild(sep);
+        }
+      });
+
+      const subSep = document.createElement('span');
+      subSep.className = 'breadcrumb-sep';
+      subSep.textContent = ' → ';
+      breadcrumbsEl.appendChild(subSep);
+
+      const subSpan = document.createElement('span');
+      subSpan.textContent = subtopic.title;
+      subSpan.style.color = '#7b5cff';
+      breadcrumbsEl.appendChild(subSpan);
+    }
+
+    function updateNavButtons(){
+      const topic = getTopic(STATE.currentTopicId);
+      const currentIdx = DATA.topics.findIndex(t => t.id === STATE.currentTopicId);
+      const isLastSubtopic = STATE.currentSubtopicIndex === topic.subtopics.length - 1;
+      const isLastTopic = currentIdx === DATA.topics.length - 1;
+
+      prevBtn.disabled = (currentIdx === 0 && STATE.currentSubtopicIndex === 0);
+      nextBtn.disabled = (isLastTopic && isLastSubtopic);
+    }
+
+    function renderPage(){
+      const subtopic = getCurrentSubtopic();
+      const topic = getTopic(STATE.currentTopicId);
+      if(!subtopic || !topic) return;
+
+      pageViewEl.innerHTML = '';
+
+      const header = document.createElement('div');
+      header.className = 'page-header';
+      header.innerHTML = `<h2>${subtopic.title}</h2><p>${topic.title}</p>`;
+
+      const modes = document.createElement('div');
+      modes.className = 'modes';
+      const studyBtn = document.createElement('button');
+      studyBtn.className = 'mode-btn' + (STATE.currentMode === 'study' ? ' active' : '');
+      studyBtn.textContent = 'Учебник';
+      studyBtn.addEventListener('click', ()=> { STATE.currentMode='study'; renderPage(); });
+
+      const quizBtn = document.createElement('button');
+      quizBtn.className = 'mode-btn' + (STATE.currentMode === 'quiz' ? ' active' : '');
+      quizBtn.textContent = 'Викторина';
+      quizBtn.addEventListener('click', ()=> { STATE.currentMode='quiz'; renderPage(); });
+
+      modes.appendChild(studyBtn);
+      modes.appendChild(quizBtn);
+      header.appendChild(modes);
+      pageViewEl.appendChild(header);
+
+      if(STATE.currentMode === 'study'){
+        const content = document.createElement('div');
+        content.className = 'study-content';
+        content.innerHTML = `<h3>${subtopic.title}</h3><p>${subtopic.text}</p>`;
+        pageViewEl.appendChild(content);
+      }else{
+        if(!subtopic.quiz || !subtopic.quiz.length){
+          const noQuiz = document.createElement('div');
+          noQuiz.className = 'study-content';
+          noQuiz.innerHTML = '<p>Викторина для этого раздела не предусмотрена</p>';
+          pageViewEl.appendChild(noQuiz);
+        }else{
+          const quizSec = document.createElement('div');
+          quizSec.className = 'quiz-section';
+
+          subtopic.quiz.forEach((q, idx) => {
+            const qBlock = document.createElement('div');
+            qBlock.className = 'question-block';
+            qBlock.id = `q-${idx}`;
+            qBlock.innerHTML = `<h4>${idx+1}. ${q.q}</h4>`;
+
+            const ansWrap = document.createElement('div');
+            ansWrap.className = 'answers';
+
+            q.choices.forEach((choice, ci) => {
+              const aBtn = document.createElement('button');
+              aBtn.className = 'answer';
+              aBtn.textContent = choice;
+              aBtn.setAttribute('data-q', idx);
+              aBtn.setAttribute('data-a', ci);
+              aBtn.addEventListener('click', ()=> {
+                ansWrap.querySelectorAll('.answer').forEach(x => x.classList.remove('selected'));
+                aBtn.classList.add('selected');
+                qBlock.setAttribute('data-selected', ci);
+              });
+              ansWrap.appendChild(aBtn);
+            });
+
+            qBlock.appendChild(ansWrap);
+            quizSec.appendChild(qBlock);
+          });
+
+          const controls = document.createElement('div');
+          controls.className = 'quiz-controls';
+          const submitBtn = document.createElement('button');
+          submitBtn.className = 'btn';
+          submitBtn.textContent = '✓ Проверить';
+          submitBtn.addEventListener('click', ()=> evaluateQuiz(subtopic));
+
+          const showBtn = document.createElement('button');
+          showBtn.className = 'btn secondary';
+          showBtn.textContent = '👁 Ответы';
+          showBtn.addEventListener('click', ()=> revealAnswers(subtopic, quizSec));
+
+          const resetBtn = document.createElement('button');
+          resetBtn.className = 'btn secondary';
+          resetBtn.textContent = '↻ Сбросить';
+          resetBtn.addEventListener('click', ()=> resetQuiz(quizSec));
+
+          controls.appendChild(submitBtn);
+          controls.appendChild(showBtn);
+          controls.appendChild(resetBtn);
+          quizSec.appendChild(controls);
+
+          pageViewEl.appendChild(quizSec);
+        }
+      }
+    }
+
+    function evaluateQuiz(subtopic){
+      let correct = 0, total = 0;
+      const qBlocks = pageViewEl.querySelectorAll('.question-block');
+      qBlocks.forEach((qEl, idx) => {
+        total++;
+        const selected = qEl.getAttribute('data-selected');
+        const correctIndex = subtopic.quiz[idx].correctIndex;
+        const ansEls = qEl.querySelectorAll('.answer');
+
+        ansEls.forEach(a => {
+          a.classList.remove('correct','wrong');
+          const ai = Number(a.getAttribute('data-a'));
+          if(ai === correctIndex) a.classList.add('correct');
+        });
+
+        if(selected !== null && Number(selected) === correctIndex){
+          correct++;
+        }else if(selected !== null){
+          ansEls[Number(selected)].classList.add('wrong');
+        }
+      });
+      showToast(`✓ Результат: ${correct} / ${total}`, 2200);
+      STATE.progress[subtopic.id] = {score:correct, total, ts:Date.now()};
+      saveProgress();
+    }
+
+    function revealAnswers(subtopic, quizSec){
+      const qBlocks = quizSec.querySelectorAll('.question-block');
+      qBlocks.forEach((qEl, idx) => {
+        const correctIndex = subtopic.quiz[idx].correctIndex;
+        const ansEls = qEl.querySelectorAll('.answer');
+        ansEls.forEach(a => {
+          a.classList.remove('selected');
+          const ai = Number(a.getAttribute('data-a'));
+          if(ai === correctIndex) a.classList.add('correct');
+        });
+      });
+      showToast('Правильные ответы показаны', 1400);
+    }
+
+    function resetQuiz(quizSec){
+      quizSec.querySelectorAll('.question-block').forEach(qEl => {
+        qEl.removeAttribute('data-selected');
+        qEl.querySelectorAll('.answer').forEach(a => a.classList.remove('selected','correct','wrong'));
+      });
+      showToast('Ответы сброшены', 900);
+    }
+
+    /**************************************************************************
+     * Q&A с улучшенным поиском
+     **************************************************************************/
+    const qaInput = document.getElementById('qaInput');
+    const qaAskBtn = document.getElementById('qaAsk');
+    const qaHistoryEl = document.getElementById('qaHistory');
+    const clearQaBtn = document.getElementById('clearQa');
+
+    function renderQaHistory(){
+      qaHistoryEl.innerHTML = "";
+      STATE.qaHistory.forEach(item => {
+        const m = document.createElement('div');
+        m.className = 'msg ' + (item.who === 'user' ? 'user' : item.who === 'info' ? 'info' : 'bot');
+        m.textContent = item.text;
+        qaHistoryEl.appendChild(m);
+      });
+      qaHistoryEl.scrollTop = qaHistoryEl.scrollHeight;
+    }
+
+    function smartQaSearch(query){
+      const q = query.toLowerCase().trim();
+      if(!q) return [];
+
+      const results = [];
+      const seen = new Set();
+
+      // Поиск по ключевым словам
+      DATA.topics.forEach(topic => {
+        topic.subtopics.forEach(sub => {
+          if(!sub.keywords) return;
+          sub.keywords.forEach(kw => {
+            if(q.includes(kw) || kw.includes(q)){
+              const key = `${topic.title}|${sub.title}`;
+              if(!seen.has(key)){
+                results.push({topic: topic.title, sub: sub.title, match: kw});
+                seen.add(key);
+              }
+            }
+          });
+        });
+      });
+
+      // Если мало результатов — нечёткий поиск
+      if(results.length < 2){
+        const tokens = q.split(/\s+/).filter(Boolean);
+        DATA.topics.forEach(topic => {
+          topic.subtopics.forEach(sub => {
+            if(!sub.keywords) return;
+            for(const kw of sub.keywords){
+              for(const token of tokens){
+                if(kw.includes(token) || token.includes(kw)){
+                  const key = `${topic.title}|${sub.title}`;
+                  if(!seen.has(key)){
+                    results.push({topic: topic.title, sub: sub.title, match: kw});
+                    seen.add(key);
+                  }
+                  break;
+                }
+              }
+            }
+          });
+        });
+      }
+
+      return results;
+    }
+
+    function handleAsk(){
+      const text = qaInput.value.trim();
+      if(!text) return;
+
+      STATE.qaHistory.push({who:'user', text});
+      saveQaHistory();
+
+      const results = smartQaSearch(text);
+      if(results.length){
+        let out = `📚 Найдено в разделах:\n\n`;
+        results.slice(0, 4).forEach(r => {
+          out += `• ${r.sub}\n`;
+        });
+        STATE.qaHistory.push({who:'bot', text: out.trim()});
+      }else{
+        STATE.qaHistory.push({who:'bot', text: '❓ Не найдено. Попробуйте: "батыр", "1916", "советы", "сырым" и т.д.'});
+      }
+      qaInput.value = '';
+      saveQaHistory();
+    }
+
+    clearQaBtn.addEventListener('click', ()=>{
+      STATE.qaHistory = [];
+      saveQaHistory();
+      showToast('История очищена', 900);
+    });
+    qaAskBtn.addEventListener('click', handleAsk);
+    qaInput.addEventListener('keydown', e => { if(e.key === 'Enter') handleAsk(); });
+
+    prevBtn.addEventListener('click', prevPage);
+    nextBtn.addEventListener('click', nextPage);
+
+    document.getElementById('resetProgress').addEventListener('click', ()=>{
+      if(!confirm('Сбросить весь прогресс?')) return;
+      STATE.progress = {};
+      saveProgress();
+      showToast('Прогресс сброшен');
+    });
+
+    function updateGlobalProgress(){
+      const totalSubs = DATA.topics.reduce((s,t)=>s + t.subtopics.length,0);
+      const completed = Object.keys(STATE.progress).length;
+      let scoreSum = 0, totalSum = 0;
+      Object.values(STATE.progress).forEach(p => { scoreSum += p.score; totalSum += p.total; });
+      globalProgressEl.textContent = `Прогресс: ${completed}/${totalSubs} — баллы ${scoreSum}/${totalSum || '—'}`;
+    }
+
+    function showToast(text, timeout=1600){
+      const t = document.createElement('div');
+      t.textContent = text;
+      Object.assign(t.style,{position:'fixed',left:'50%',transform:'translateX(-50%)',bottom:'28px',padding:'10px 14px',borderRadius:'12px',background:'rgba(8,10,18,0.94)',color:'#fff',boxShadow:'0 10px 30px rgba(2,6,23,0.6)',zIndex:9999,animation:'slideIn 0.3s ease'});
+      document.body.appendChild(t);
+      setTimeout(()=>{ t.style.transition='opacity .3s ease'; t.style.opacity='0'; setTimeout(()=>t.remove(),300); }, timeout);
+    }
+
+    /**************************************************************************
+     * Initialization
+     **************************************************************************/
+    function init(){
+      loadState();
+      if(!STATE.currentTopicId) STATE.currentTopicId = DATA.topics[0].id;
+      openTopic(STATE.currentTopicId, 0);
+      renderQaHistory();
+      updateGlobalProgress();
+    }
+
+    init();
+  </script>
+</body>
+</html>
